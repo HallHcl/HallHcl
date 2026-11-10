@@ -1,38 +1,38 @@
 <div align="center">
 
-# 👋 สวัสดีครับ ผม ชณชล กมลประภา (@HallHcl)
+# 👋 สวัสดีครับ ผมชณชล กมลประภา (@HallHcl)
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=620&lines=Junior+System+Engineer;หลงใหลในระบบ+Linux+%26+Infrastructure;ผู้ดูแลระบบ+Zabbix+Monitoring;ระบบอัตโนมัติด้วย+Ansible+%26+Python;พร้อมเรียนรู้และศึกษาด้าน+OpSec)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&width=620&lines=Junior+System+Engineer;ชอบ+Linux+และ+Infrastructure;ดูแลระบบ+Monitoring+ด้วย+Zabbix;ทำ+Automation+ด้วย+Ansible+และ+Python;กำลังเรียนรู้เรื่อง+OpSec+เพิ่มเติม)](https://git.io/typing-svg)
 
 <p align="center">
-  <b>Junior System Engineer</b> ที่มีความหลงใหลในงาน <b>Linux Administration</b>, ระบบตรวจวัดและเฝ้าระวัง <b>Enterprise Monitoring (Zabbix)</b>, ระบบอัตโนมัติ <b>Infrastructure Automation (Ansible)</b> และความปลอดภัยของระบบ <b>Operation Security (OpSec)</b>
+  ผมเป็น <b>Junior System Engineer</b> ที่ชอบงานดูแลระบบ <b>Linux</b>, งาน Monitoring ด้วย <b>Zabbix</b>, การทำ Automation ด้วย <b>Ansible</b> และสนใจเรื่องความปลอดภัยของระบบ (<b>OpSec</b>)
 </p>
 
 <p align="center">
   <a href="https://instagram.com/17sep.hall"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
   <a href="https://github.com/HallHcl"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-  <img src="https://img.shields.io/badge/สถานะ-พร้อมเรียนรู้และพัฒนาอย่างต่อเนื่อง-22c55e?style=for-the-badge" alt="Status" />
+  <img src="https://img.shields.io/badge/สถานะ-กำลังเรียนรู้อยู่เรื่อยๆ-22c55e?style=for-the-badge" alt="Status" />
 </p>
 
 </div>
 
 ---
 
-### 👨‍💻 ข้อมูลเกี่ยวกับผม (About Me)
+### 👨‍💻 เกี่ยวกับผม
 
-- 🐧 **การดูแลระบบ Linux (System Administration):** มีประสบการณ์ลงมือปฏิบัติจริงในการติดตั้ง กำหนดค่า แก้ไขปัญหา และรักษาความปลอดภัยบนระบบปฏิบัติการ Linux (**AlmaLinux 8/9**, **RHEL**, และ **Ubuntu 24.04 LTS**), การจัดการ Service ด้วย `systemd`, และการควบคุมความปลอดภัยด้วย **SELinux**
-- 📊 **ระบบตรวจสอบและเฝ้าระวัง (Observability & Monitoring):** คุ้นเคยและลงมือทำระบบ **Zabbix 7.0** อย่างลึกซึ้ง (Server, Proxy, Agent 2, SNMPv2c/v3, ICMP), การสร้าง Template เฉพาะทาง, พัฒนาระบบออกรายงานอัตโนมัติ และการเชื่อมต่อ Telemetry เข้าสู่หน้าแดชบอร์ดแบบ Real-time
-- ⚡ **ระบบอัตโนมัติและการเขียนสคริปต์ (Automation & Scripting):** ลดภาระงานดูแลระบบที่ซ้ำซ้อนด้วย **Ansible** Playbooks, สคริปต์ **Python**, **Bash**, และ **PowerShell**
-- 🛡️ **ความปลอดภัยในการปฏิบัติการ (Operation Security - OpSec):** ให้ความสำคัญกับการแยกเก็บความลับของระบบ (Zero Client Secrets), การเก็บบันทึก Audit Logs ที่แก้ไขไม่ได้ และการทำระบบที่มีความพร้อมใช้งานสูง (High Availability - HA) เช่น Patroni และ etcd
-- 🌱 **ทัศนคติการทำงาน:** มีความมุ่งมั่น กระตือรือร้น ชอบลงมือทดลองจริงในระบบ Lab อ่านคู่มือทางเทคนิค และพร้อมเรียนรู้เทคนิคและคำแนะนำจากวิศวกรผู้เชี่ยวชาญ
+- 🐧 **ดูแลระบบ Linux:** ผมติดตั้ง ตั้งค่า แก้ปัญหา และดูแลความปลอดภัยของเครื่อง Linux เป็นประจำ ทั้ง **AlmaLinux 8/9**, **RHEL** และ **Ubuntu 24.04 LTS** ใช้ `systemd` จัดการ Service และใช้ **SELinux** คุมสิทธิ์
+- 📊 **Monitoring:** ผมใช้งาน **Zabbix 7.0** ค่อนข้างเยอะ ตั้งแต่ Server, Proxy, Agent 2, SNMPv2c/v3 ไปจนถึง ICMP เคยสร้าง Template เอง ทำระบบออกรายงานอัตโนมัติ และส่งข้อมูลไปแสดงบนแดชบอร์ดแบบ Real-time
+- ⚡ **Automation และ Scripting:** งานดูแลระบบที่ต้องทำซ้ำๆ ผมเลือกเขียนเป็น **Ansible** Playbook หรือสคริปต์ **Python**, **Bash**, **PowerShell** เพื่อลดงานมือ
+- 🛡️ **OpSec:** ผมให้ความสำคัญกับการไม่เก็บความลับไว้ฝั่ง Client, การเก็บ Audit Log ที่แก้ย้อนหลังไม่ได้ และการทำระบบให้ใช้งานได้ต่อเนื่อง (High Availability) เช่น Patroni และ etcd
+- 🌱 **แนวทางการทำงาน:** ผมชอบลองของจริงในระบบ Lab อ่านคู่มือเทคนิค และเปิดรับคำแนะนำจากพี่ๆ วิศวกรที่มีประสบการณ์มากกว่า
 
 ---
 
-### 🛠️ เครื่องมือและทักษะทางเทคนิค (Technical Toolkit)
+### 🛠️ เครื่องมือที่ใช้
 
 <div align="center">
 
-#### 🐧 ระบบปฏิบัติการและโครงสร้างพื้นฐาน (OS & Infrastructure)
+#### 🐧 ระบบปฏิบัติการและโครงสร้างพื้นฐาน
 ![AlmaLinux](https://img.shields.io/badge/AlmaLinux-102542?style=flat-square&logo=almalinux&logoColor=white)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square&logo=ubuntu&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
@@ -40,27 +40,27 @@
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
 
-#### 📊 ระบบตรวจวัดและเฝ้าระวัง (Monitoring & Observability)
+#### 📊 Monitoring
 ![Zabbix](https://img.shields.io/badge/Zabbix_7.0-D40000?style=flat-square&logo=zabbix&logoColor=white)
 ![SNMP](https://img.shields.io/badge/SNMP_v2c%2Fv3-4338CA?style=flat-square&logo=wireshark&logoColor=white)
 ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
 ![TimescaleDB](https://img.shields.io/badge/TimescaleDB-FDB515?style=flat-square&logo=timescale&logoColor=black)
 
-#### ⚡ ระบบอัตโนมัติและภาษาโปรแกรม (Automation, Scripting & Languages)
+#### ⚡ Automation และภาษาโปรแกรม
 ![Ansible](https://img.shields.io/badge/Ansible-EE0000?style=flat-square&logo=ansible&logoColor=white)
 ![Python](https://img.shields.io/badge/Python_3-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 
-#### 🗄️ ฐานข้อมูลและระบบ High Availability
+#### 🗄️ ฐานข้อมูลและ High Availability
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Patroni](https://img.shields.io/badge/Patroni_HA-336791?style=flat-square&logo=postgresql&logoColor=white)
 ![etcd](https://img.shields.io/badge/etcd_Cluster-4285F4?style=flat-square&logo=google&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis_7-DC382D?style=flat-square&logo=redis&logoColor=white)
 ![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white)
 
-#### 🌐 การพัฒนาเว็บและเครื่องมือภายใน (Web & Internal Tooling)
+#### 🌐 เว็บและเครื่องมือภายใน
 ![React](https://img.shields.io/badge/React_19-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white)
@@ -71,57 +71,57 @@
 
 ---
 
-### 🌟 ประสบการณ์จริงและโปรเจกต์เชิงระบบ (ชุดผลงานตระกูล "Custom")
+### 🌟 โปรเจกต์ที่ผมทำ
 
-รวมผลงานที่ได้ออกแบบ พัฒนา และลงมือทำจริงเพื่อแก้โจทย์ด้านระบบโครงสร้างพื้นฐาน เฝ้าระวัง และการจัดการงานระบบ:
+ทั้งหมดนี้เป็นงานที่ผมลงมือทำเอง เพื่อแก้ปัญหาด้านโครงสร้างพื้นฐาน การ Monitoring และการจัดการงานระบบ
 
-#### 1. 🏢 การจัดการดาต้าเซ็นเตอร์และการเฝ้าระวัง (Data Center & Observability)
+#### 1. 🏢 Data Center และ Monitoring
 - **[Custom-zabbix-inventory (DC VISION)](https://github.com/HallHcl/Custom-zabbix-inventory)** *(Public)*  
-  *ระบบบริหารจัดการดาต้าเซ็นเตอร์ (DCIM) และแดชบอร์ด 42U Rack Elevation*  
-  พัฒนาแดชบอร์ด DCIM แสดงผลแผนผังห้องเซิร์ฟเวอร์แบบ 2.5D Isometric Floor Plan และจำลองตู้แร็ค 42U แบบ Interactive เชื่อมต่อดึงข้อมูลสดผ่าน **Zabbix 7.0 JSON-RPC API**, แคชข้อมูลด้วย **Redis 7** และจัดเก็บ CMDB บน **PostgreSQL 16**  
+  *แดชบอร์ดจัดการดาต้าเซ็นเตอร์ (DCIM) พร้อมภาพตู้แร็ค 42U*  
+  แสดงผังห้องเซิร์ฟเวอร์แบบ 2.5D และตู้แร็ค 42U ที่กดดูรายละเอียดได้ ดึงข้อมูลสดจาก **Zabbix 7.0 JSON-RPC API** ใช้ **Redis 7** แคชข้อมูล และเก็บ CMDB ไว้ใน **PostgreSQL 16**  
   `React 19` `FastAPI` `Redis` `PostgreSQL` `Zabbix API`
 
 - **Custom-Zabbix-Template-H3C-by-SNMP** *(Private)*  
-  *ระบบ Auto-Discovery และตรวจวัดอุปกรณ์ H3C Cloudnet เข้าสู่ Zabbix*  
-  เขียนสคริปต์ Python Poller ติดต่อกับ Oasis Cloud API ของ H3C เพื่อค้นหาและดึง Metrics อัตโนมัติสำหรับ Wireless Access Controller (WAC), Router, Switch, AP และ WLAN ส่งตรงเข้า Zabbix ผ่าน **Zabbix Sender**  
+  *ดึงข้อมูลอุปกรณ์ H3C Cloudnet เข้า Zabbix อัตโนมัติ*  
+  เขียน Python Poller เรียก Oasis Cloud API ของ H3C เพื่อค้นหาอุปกรณ์และดึง Metrics ของ Wireless Access Controller (WAC), Router, Switch, AP และ WLAN แล้วส่งเข้า Zabbix ผ่าน **Zabbix Sender**  
   `Python` `H3C API` `Zabbix Sender` `YAML Templates`
 
-#### 2. ⚡ ระบบอัตโนมัติและการติดตั้งระบบ (Automation & Deployment)
+#### 2. ⚡ Automation และการติดตั้งระบบ
 - **[Custom-ansible-deploy-compiled](https://github.com/HallHcl/Custom-ansible-deploy-compiled)** *(Private / Active)*  
-  *เฟรมเวิร์ก Ansible ติดตั้ง Binary สำเร็จรูปและระบบคลัสเตอร์ Multi-OS*  
-  ออกแบบกระบวนการติดตั้งมาตรฐาน 7 ขั้นตอนบน Ansible เพื่อกระจายไฟล์ Binary (.tar.gz) ของ Zabbix Agent 2, Proxy, PHP และ MariaDB ข้ามระบบปฏิบัติการ **AlmaLinux 8/9** และ **Ubuntu 24.04** รองรับการคอมไพล์ **SELinux Policy** อัตโนมัติ และการติดตั้ง Patroni HA Cluster  
+  *ชุด Ansible สำหรับติดตั้ง Binary และคลัสเตอร์บนหลาย OS*  
+  วางขั้นตอนติดตั้งมาตรฐาน 7 ขั้นตอน เพื่อกระจายไฟล์ Binary (.tar.gz) ของ Zabbix Agent 2, Proxy, PHP และ MariaDB ไปยัง **AlmaLinux 8/9** และ **Ubuntu 24.04** รองรับการคอมไพล์ **SELinux Policy** อัตโนมัติ และติดตั้ง Patroni HA Cluster ได้  
   `Ansible` `Python` `AlmaLinux` `Ubuntu` `SELinux` `Patroni HA`
 
 - **Custom-SNMP** *(Private)*  
-  *เครื่องมือ Provision อุปกรณ์เครือข่ายเข้า Zabbix 7.0 ด้วย SNMP & ICMP อัตโนมัติ*  
-  พัฒนาสคริปต์อ่านข้อมูลโฮสต์เครือข่ายจากไฟล์ Excel เพื่อนำเข้า Zabbix อย่างปลอดภัย ด้วยระบบจับคู่ชื่อโฮสต์หลายระดับ, ผูก Macro `{$SNMP_COMMUNITY}` อัตโนมัติ และลิงก์ ICMP Template พร้อมโหมดทดสอบ Dry-run  
+  *เครื่องมือเพิ่มอุปกรณ์เครือข่ายเข้า Zabbix 7.0 ด้วย SNMP และ ICMP*  
+  อ่านรายชื่อโฮสต์จากไฟล์ Excel แล้วนำเข้า Zabbix โดยจับคู่ชื่อโฮสต์ได้หลายระดับ ผูก Macro `{$SNMP_COMMUNITY}` ให้อัตโนมัติ และลิงก์ ICMP Template ให้ด้วย มีโหมด Dry-run ไว้ทดสอบก่อนใช้จริง  
   `Python` `Zabbix API` `SNMPv2c` `ICMP` `Pandas`
 
-#### 3. 🤖 AI ChatOps และระบบรายงานสำหรับผู้บริหาร (AI & Executive Reporting)
+#### 3. 🤖 AI ChatOps และรายงานสำหรับผู้บริหาร
 - **Custom-n8n-flow-zabbix** *(Private)*  
-  *Visual n8n Workflow Editor & NOC Command Center*  
-  ออกแบบ Canvas จัดการ Workflow ของ n8n เชื่อมโยงโมเดล AI (LangChain, RAG, Gemini, Claude, Ollama), ระบบห้องแชท ChatOps และแสดงผลการแจ้งเตือนจาก Zabbix NOC แบบ Real-time โดยไม่เปิดเผย Secret สู่หน้าบ้านผ่าน Reverse Proxy  
+  *หน้าแก้ไข n8n Workflow และศูนย์ควบคุม NOC*  
+  ทำ Canvas สำหรับจัดการ n8n Workflow ที่เชื่อมกับโมเดล AI (LangChain, RAG, Gemini, Claude, Ollama) มีห้องแชท ChatOps และแสดงการแจ้งเตือนจาก Zabbix NOC แบบ Real-time โดยซ่อน Secret ไว้หลัง Reverse Proxy ไม่ให้หลุดไปฝั่งหน้าเว็บ  
   `React 19` `React Flow` `Zustand` `Zabbix API` `n8n Webhook`
 
 - **Custom-Zabbix-Report** *(Private)*  
-  *พอร์ทัลสร้างรายงานสรุปผล Zabbix และระบบออกรายงาน PDF อัตโนมัติ*  
-  พัฒนาระบบ Interactive แสดงกราฟสถิติ Time-series ด้วย Apache ECharts และตั้งเวลาออกรายงานสรุป PDF สำหรับผู้บริหารอัตโนมัติผ่าน **APScheduler** และ **FastAPI** พร้อมเชื่อมต่อ **MCP Server** สำหรับให้ AI วิเคราะห์ข้อมูล  
+  *พอร์ทัลสรุปผล Zabbix และออกรายงาน PDF อัตโนมัติ*  
+  แสดงกราฟ Time-series ด้วย Apache ECharts และตั้งเวลาออกรายงาน PDF สำหรับผู้บริหารผ่าน **APScheduler** กับ **FastAPI** นอกจากนี้ยังต่อ **MCP Server** เพื่อให้ AI ช่วยวิเคราะห์ข้อมูลได้  
   `React` `FastAPI` `PostgreSQL` `ECharts` `WeasyPrint` `MCP Server`
 
-#### 4. 🛡️ การบริหารจัดการงานระบบและทรัพยากรไอที (IT Operations & Governance)
+#### 4. 🛡️ งานระบบและการจัดการทรัพยากรไอที
 - **[Custom-Vault-Service (QQM)](https://github.com/HallHcl/Custom-Vault-Service)** *(Public)*  
-  *แพลตฟอร์มบริหารจัดการทรัพยากรไอที เซิร์ฟเวอร์ และการแจ้งเตือนวันหมดอายุ*  
-  เว็บแอปพลิเคชัน Full-Stack สำหรับทีม System Integrator ใช้ติดตามสถานะเซิร์ฟเวอร์, สภาพแวดล้อมระบบ (Dev/Staging/Prod), แผนงานบำรุงรักษา (PM/MA), ระบบแจ้งเตือนวันหมดอายุ SSL/License และ Activity Log แบบแก้ไขไม่ได้  
+  *เว็บแอปจัดการทรัพยากรไอที เซิร์ฟเวอร์ และแจ้งเตือนวันหมดอายุ*  
+  Full-Stack Web App สำหรับทีม System Integrator ใช้ติดตามสถานะเซิร์ฟเวอร์, สภาพแวดล้อม (Dev/Staging/Prod), แผนบำรุงรักษา (PM/MA), วันหมดอายุของ SSL/License และมี Activity Log ที่แก้ย้อนหลังไม่ได้  
   `TypeScript` `Express.js` `React` `PostgreSQL` `Docker Compose` `JWT`
 
 - **Custom-Managed-PDF-Backup-Service** *(Private)*  
-  *ระบบพอร์ทัลจัดการรายงาน PDF และการสำรองฐานข้อมูล*  
-  พอร์ทัลศูนย์กลางที่สร้างด้วย Angular และ FastAPI สำหรับออกรายงานสรุปประสิทธิภาพ Zabbix, จัดการการสำรองข้อมูล PostgreSQL และบริหารจัดการ Logs ในระบบ  
+  *พอร์ทัลจัดการรายงาน PDF และสำรองฐานข้อมูล*  
+  พอร์ทัลกลางที่สร้างด้วย Angular และ FastAPI ใช้ออกรายงานสรุปประสิทธิภาพ Zabbix, สำรองข้อมูล PostgreSQL และดู Log ของระบบ  
   `Angular` `TailwindCSS` `FastAPI` `PHP-FPM` `PostgreSQL` `Nginx`
 
 ---
 
-### 📊 สถิติและความเคลื่อนไหวบน GitHub (GitHub Activity & Stats)
+### 📊 GitHub Stats
 
 <div align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=HallHcl&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0d1117&title_color=38bdf8&text_color=94a3b8&icon_color=38bdf8&locale=th" height="150" alt="สถิติ GitHub" />
@@ -134,10 +134,10 @@
 
 ---
 
-### 💬 ช่องทางการติดต่อ (Get In Touch)
+### 💬 ติดต่อผม
 
 <p align="center">
-  ยินดีพูดคุย แลกเปลี่ยนความรู้ หรือรับคำแนะนำในสายงาน <b>System Administration</b>, <b>Linux & Observability</b>, <b>Automation</b> หรือโอกาสร่วมงานในตำแหน่ง Junior System Engineer ครับ!
+  ถ้าสนใจคุยเรื่อง <b>System Administration</b>, <b>Linux และ Monitoring</b>, <b>Automation</b> หรืออยากชวนร่วมงานในตำแหน่ง Junior System Engineer ทักมาได้เลยครับ
 </p>
 
 <p align="center">
