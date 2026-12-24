@@ -7,7 +7,7 @@ Junior System Engineer
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=21&amp;duration=2600&amp;pause=1200&amp;color=7DD6B7&amp;background=111418&amp;center=true&amp;vCenter=true&amp;width=720&amp;height=64&amp;lines=%24+tail+-f+%2Fvar%2Flog%2Fmessages;%24+ansible-playbook+deploy.yml;%24+docker+compose+up+-d" alt="Linux logs, Ansible deployment and Docker Compose" width="720" />
 
-[Factrail](#factrail) &nbsp; / &nbsp; [Projects](#projects) &nbsp; / &nbsp; [Stack](#stack) &nbsp; / &nbsp; [Instagram](https://instagram.com/17sep.hall)
+[AIOps Lab](#aiops-lab) &nbsp; / &nbsp; [Projects](#projects) &nbsp; / &nbsp; [Stack](#stack) &nbsp; / &nbsp; [Instagram](https://instagram.com/17sep.hall)
 
 </div>
 
@@ -15,9 +15,9 @@ Junior System Engineer
 
 งานที่ผมชอบที่สุดเริ่มจากคำถามตอนเจอ alert ว่า **“ก่อนเครื่องนี้จะหายไป มีใครทำอะไรไว้บ้าง?”** ผมเลยลองให้ระบบไปเปิด Ticket แล้วรวบรวม log มาให้ดูในที่เดียว
 
-<a id="factrail"></a>
+<a id="aiops-lab"></a>
 
-## ⚡ Factrail &nbsp;·&nbsp; AIOps Lab
+## ⚡ AIOps Lab
 
 ลองนึกภาพว่า switch ตัวหนึ่งหยุดตอบสนอง แล้วกลับมาอีกครั้งในอีกไม่กี่นาที ผมอยากให้คนเปิด Ticket เห็นทั้งช่วงที่ระบบล่มและสิ่งที่เกิดขึ้นก่อนหน้านั้น
 
@@ -52,10 +52,10 @@ flowchart TD
 
 | เวลาที่อยากรู้ว่า… | ผมทำอะไรไว้ |
 | --- | --- |
-| **เครื่องที่แจ้งเตือนอยู่ตู้ไหน?** | **NEX** เชื่อม Zabbix กับผัง Data Center ไล่จากห้องไปถึง rack, ตำแหน่ง U และสายที่ต่ออยู่ |
-| **จะ build ให้ตรงกับ OS ปลายทางได้ยังไง?** | **Custom Compile** สั่ง build ผ่านเว็บใน Docker บน server กลางหรือ VM ผ่าน SSH แล้วดาวน์โหลด package ได้ |
+| **เครื่องที่แจ้งเตือนอยู่ตู้ไหน?** | **DCIM Platform** เชื่อม Zabbix กับผัง Data Center ไล่จากห้องไปถึง rack, ตำแหน่ง U และสายที่ต่ออยู่ |
+| **จะ build ให้ตรงกับ OS ปลายทางได้ยังไง?** | **Build Service** สั่ง build ผ่านเว็บใน Docker บน server กลางหรือ VM ผ่าน SSH แล้วดาวน์โหลด package ได้ |
 | **ไซต์ที่ไม่มีอินเทอร์เน็ตจะติดตั้งยังไง?** | **Ansible Deployment** เตรียม offline bundle พร้อม playbook และคู่มือติดตั้งสำหรับทีมหน้างาน |
-| **มี SSL certificate หรือ license ตัวไหนใกล้หมดอายุ?** | **Custom Vault Service** รวมข้อมูล server เอกสาร และวันหมดอายุไว้กับโครงการของลูกค้า |
+| **มี SSL certificate หรือ license ตัวไหนใกล้หมดอายุ?** | **Infrastructure Knowledge Platform** รวมข้อมูล server เอกสาร และวันหมดอายุไว้กับโครงการของลูกค้า |
 
 ### เปิดดูโค้ดได้ที่นี่
 
