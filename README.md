@@ -1,71 +1,19 @@
-<div align="center">
+# `hall@infra:~$ whoami`
 
-# `hall@infra:~$` whoami
+**Chanachol Kamolprapa** · [@HallHcl](https://github.com/HallHcl)\
+System engineer — network & infrastructure monitoring, automation and AI-assisted tooling.
 
-**ชณชล กมลประภา · @HallHcl**  
-Junior System Engineer
+I work on network and infrastructure monitoring. I monitor network devices with Zabbix, configure network equipment and virtual machines, and troubleshoot production incidents. Around that work I build prototypes — portals, integrations and automation — that make monitoring data easier to act on.
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=21&amp;duration=2600&amp;pause=1200&amp;color=7DD6B7&amp;background=111418&amp;center=true&amp;vCenter=true&amp;width=720&amp;height=64&amp;lines=%24+tail+-f+%2Fvar%2Flog%2Fmessages;%24+ansible-playbook+deploy.yml;%24+docker+compose+up+-d" alt="Linux logs, Ansible deployment and Docker Compose" width="720" />
+I build with AI coding agents: I set the goals, review what they produce and verify it with tests. Every project below is labeled for what it is: lab, prototype or demo.
 
-[AIOps Lab](#aiops-lab) &nbsp; / &nbsp; [Projects](#projects) &nbsp; / &nbsp; [Stack](#stack) &nbsp; / &nbsp; [Instagram](https://instagram.com/17sep.hall)
+## Focus
 
-</div>
+- **Monitoring:** Zabbix for network devices — SNMP, templates and the Zabbix API.
+- **Automation:** n8n workflows, Python and Ansible, with dry runs and failure-path tests.
+- **Portals and AI for operations:** web tools around monitoring data, and LLM-assisted incident analysis grounded in real evidence.
 
-ผมฮอลล์ครับ 👋 ดูแล Linux สร้างระบบ Monitoring และเขียนเครื่องมือให้ทีม Infra ใช้กันเอง
-
-งานที่ผมชอบที่สุดเริ่มจากคำถามตอนเจอ alert ว่า **“ก่อนเครื่องนี้จะหายไป มีใครทำอะไรไว้บ้าง?”** ผมเลยลองให้ระบบไปเปิด Ticket แล้วรวบรวม log มาให้ดูในที่เดียว
-
-<a id="aiops-lab"></a>
-
-## ⚡ AIOps Lab
-
-ลองนึกภาพว่า switch ตัวหนึ่งหยุดตอบสนอง แล้วกลับมาอีกครั้งในอีกไม่กี่นาที ผมอยากให้คนเปิด Ticket เห็นทั้งช่วงที่ระบบล่มและสิ่งที่เกิดขึ้นก่อนหน้านั้น
-
-```mermaid
-flowchart TD
-    Z["Zabbix · Problem"] --> N["n8n · ตรวจ event ซ้ำ"]
-    N --> G["GLPI · เปิด Ticket"]
-    G --> E["รวบรวมหลักฐาน"]
-    L["VictoriaLogs · Device logs"] --> E
-    E --> A["AI · สรุปจากหลักฐาน"]
-    A --> T["GLPI · เพิ่มสรุปใน Ticket เดิม"]
-    classDef monitor fill:#142130,stroke:#345c8c,color:#9ac5f3
-    classDef process fill:#26053d,stroke:#9d5bd4,color:#e9ecf0
-    classDef ticket fill:#162d26,stroke:#2d6e5a,color:#7dd6b7
-    class Z,L monitor
-    class N,E,A process
-    class G,T ticket
-```
-
-**เรื่องที่เจอตอนทดสอบ** ผมสั่ง `reboot` แล้วพบคำสั่งใน VictoriaLogs แต่ใน Ticket กลับไม่มี พอไล่ดูพบว่าอุปกรณ์บันทึกคำสั่งที่ต้องยืนยันด้วย log tag อีกแบบ แถมใช้ `IP` กับ `Ip` ต่างกัน ผมเลยแก้ทั้ง query และ parser ให้รับข้อมูลได้ทั้งสองรูปแบบ
-
-<details>
-<summary><b>ถ้า webhook มาซ้ำ หรือส่งมาไม่ถึงล่ะ?</b></summary>
-
-ผมให้ PostgreSQL เก็บ Event ID ของแต่ละ Problem คู่กับ Ticket ที่เปิดไปแล้ว และให้ n8n ตรวจย้อนหลังผ่าน Zabbix API เป็นระยะ ทั้ง webhook และงานตรวจย้อนหลังใช้กติกาตรวจซ้ำชุดเดียวกัน
-
-</details>
-
-<a id="projects"></a>
-
-## 🧰 เครื่องมือที่ผมทำให้ทีม Infra
-
-| เวลาที่อยากรู้ว่า… | ผมทำอะไรไว้ |
-| --- | --- |
-| **เครื่องที่แจ้งเตือนอยู่ตู้ไหน?** | **DCIM Platform** เชื่อม Zabbix กับผัง Data Center ไล่จากห้องไปถึง rack, ตำแหน่ง U และสายที่ต่ออยู่ |
-| **จะ build ให้ตรงกับ OS ปลายทางได้ยังไง?** | **Build Service** สั่ง build ผ่านเว็บใน Docker บน server กลางหรือ VM ผ่าน SSH แล้วดาวน์โหลด package ได้ |
-| **ไซต์ที่ไม่มีอินเทอร์เน็ตจะติดตั้งยังไง?** | **Ansible Deployment** เตรียม offline bundle พร้อม playbook และคู่มือติดตั้งสำหรับทีมหน้างาน |
-| **มี SSL certificate หรือ license ตัวไหนใกล้หมดอายุ?** | **Infrastructure Knowledge Platform** รวมข้อมูล server เอกสาร และวันหมดอายุไว้กับโครงการของลูกค้า |
-
-### เปิดดูโค้ดได้ที่นี่
-
-**[Capstone TechDesk ↗](https://github.com/HallHcl/Capstone-TechDesk)** &nbsp; ระบบแจ้งปัญหา IT สำหรับผู้ใช้และทีม Support มีประวัติการสนทนา ไฟล์แนบ และ dashboard ของทีม
-
-**[My Daily Tracker ↗](https://github.com/HallHcl/My-Daily-Tracker)** &nbsp; โปรเจกต์ส่วนตัวสำหรับจดรายรับรายจ่ายหลายบัญชี แยกสกุลเงินและซิงค์ข้ามอุปกรณ์ด้วย Firebase
-
-<a id="stack"></a>
-
-## 🖥️ Stack
+## Stack
 
 ```text
 hall@infra:~$ cat stack.conf
@@ -74,11 +22,101 @@ hall@infra:~$ cat stack.conf
 [monitoring]  Zabbix      SNMP        Grafana      VictoriaLogs
 [automation]  Ansible     Python      Bash         n8n
 [apps]        TypeScript  React       FastAPI      PostgreSQL
+[ai-ops]      MCP         Gemini      GLPI
 ```
 
-<div align="center">
+## Featured work
 
-**มีเรื่อง Linux, Zabbix หรือ Automation อยากแลกเปลี่ยนกันไหมครับ?**  
-[คุยกับผมทาง Instagram · @17sep.hall](https://instagram.com/17sep.hall)
+These projects were built at work, either in a lab or as prototypes: internal proofs of concept and customer demos. They are private, so there are no repository links.
 
-</div>
+### Incident automation pipeline · Lab
+
+**Problem.** When a monitoring alert fires, the ticket rarely shows what happened on the device before and around it.
+
+**What it does.** A Zabbix problem flows through n8n into a deduplicated event store and opens a GLPI ticket. The pipeline gathers evidence — Zabbix data, device logs from VictoriaLogs, maintenance windows and a knowledge base — and posts an LLM-written summary back to the same ticket. It also follows the ticket through recovery and closure.
+
+`Zabbix → n8n → PostgreSQL → GLPI → evidence → LLM → GLPI`
+
+**Engineering decisions**
+
+- **Idempotent ingest:** a unique event key with insert-or-ignore, so a repeated webhook never opens a second ticket.
+- **Reconciliation:** a scheduled job checks the Zabbix API and sends missed events through the same deduplication path.
+- **Grounded AI output:**
+  - The LLM answers in a fixed JSON schema.
+  - Every piece of evidence it cites must exist in the collected bundle.
+  - The answer is "Unknown" when evidence is missing.
+  - Recommendations stay read-only.
+- **Privacy:** usernames and IP addresses are replaced with tokens before data leaves for the model, and the request is blocked if a real value slips through.
+- **Failure-path testing:** fault-injected workflow variants and end-to-end checks.
+
+**Debugging note.** A switch reboot showed up in the logs but not in the ticket. The device logged confirm-type commands under a different tag and spelled the address field two ways. I fixed the query and the parser to accept both.
+
+**My role.** Designed and built solo (AI-assisted): architecture, workflows, AI guardrails, tests and documentation.
+
+**Stack.** Zabbix · n8n · PostgreSQL · GLPI · VictoriaLogs · MCP · Gemini API
+
+### Data center inventory (DCIM) platform v2 · Prototype
+
+**Problem.** An alert tells you which host is down, not where it is — which room, rack, unit and cable.
+
+**What it does.**
+
+- Models the physical data center (site → room → rack → device).
+- Covers rack elevations, cabling and port maps, IP address management and project allocation.
+- Stays in sync with Zabbix: host discovery, problems and port status.
+- Includes a 3D room view.
+
+**Engineering decisions**
+
+- **Architecture:** rebuilt solo as version 2 of a team prototype, as a TypeScript monorepo with validation schemas shared by the API and the UI.
+- **Security:**
+  - SSRF protection on the monitoring connection, checked at DNS-lookup time.
+  - Encrypted stored credentials.
+  - Cookie sessions re-checked against the database.
+  - Rate limiting and an audit log.
+- **Two-phase CSV import:** validate first, then execute, with an error report.
+- **Tests:** unit, integration and end-to-end, with visual baselines.
+
+**My role.** Built solo as version 2 of a team prototype (AI-assisted).
+
+**Stack.** TypeScript · Fastify · React · PostgreSQL (Drizzle) · Valkey / BullMQ · Three.js · Vitest · Playwright
+
+### Zabbix reporting portal · Prototype
+
+**Problem.** Turning Zabbix metrics into management reports is manual and repetitive.
+
+**What it does.** Browse host groups, hosts and items, and explore metrics in interactive charts. Generate PDF reports from reusable templates, on demand or on a schedule with email delivery.
+
+**Engineering decisions**
+
+- **Backend:** an async FastAPI service with a Zabbix JSON-RPC client. Metric categorization lives in the backend, not the UI.
+- **Performance:** API responses are cached, and PDF rendering runs off the event loop.
+- **Delivery:** containerized with health checks. Images can be moved to servers without internet access.
+- **AI access:** an MCP server exposes the Zabbix data to AI assistants.
+
+**My role.** Built solo (AI-assisted).
+
+**Stack.** Python · FastAPI · React · ECharts · PostgreSQL · APScheduler · ReportLab · Docker · Nginx
+
+## More work
+
+| Project | What it shows | Stack |
+|---|---|---|
+| Infrastructure knowledge platform · Prototype | Customers, projects, servers, runbooks and expiry tracking; OpenAPI-typed client, broad automated tests, CI | TypeScript · Express · React · PostgreSQL · GitHub Actions |
+| Zabbix SNMP / ICMP bulk tooling · Prototype | Dry run by default, safe host matching, mass template linking | Python · Zabbix API |
+| Offline deployment toolkit · Prototype | Playbooks for monitoring agents, proxies and database clusters (SELinux policy, Patroni HA) on sites without internet | Ansible · Bash · AlmaLinux |
+| Build and verification service · Prototype | Compiles packages per OS version in Docker and test-installs them in clean containers | FastAPI · Docker · Paramiko |
+| H3C Cloudnet → Zabbix integration · Team of two | API poller, Zabbix template, offline deployment | Python · Zabbix |
+
+## Experience
+
+**Junior System Engineer** · May 2026 – present
+
+- Monitor network devices with Zabbix, configure network equipment and virtual machines, and troubleshoot production incidents.
+- Build internal proofs of concept and customer demos: monitoring portals, integrations and automation.
+
+## Education
+
+**B.Sc. in Digital and Information Technology** — Panyapiwat Institute of Management (PIM) · First-Class Honours · 2022–2026
+
+Graduation project: an IT help-desk ticketing web app (MERN) with user, IT-staff and admin roles, ticket conversations, attachments and analytics — built solo (AI-assisted).
