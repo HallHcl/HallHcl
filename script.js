@@ -26,7 +26,12 @@
       'Build and test service (Prototype)',
       'H3C Cloudnet → Zabbix (Team of two)'
     ],
-    work: 'Junior System Engineer · May 2026 – now',
+    work: [
+      'Junior System Engineer · May 2026 – now',
+      'IT Support Intern · NgernTurbo · Jun 2025 – Feb 2026',
+      'Software Developer Intern · Gosoft (Thailand) · Jan – May 2024',
+      'Store Cashier Intern · 7-Eleven (CP ALL) · Mar – May 2023'
+    ],
     education: 'B.Sc. in Digital and Information Technology — PIM · First-Class Honours · 2022–2026',
     sections: ['about', 'skills', 'projects', 'other', 'work', 'education']
   };
@@ -61,7 +66,7 @@
           action: null
         };
       case 'work':
-        return { lines: text([DATA.work]), action: null };
+        return { lines: text(DATA.work), action: null };
       case 'education':
         return { lines: text([DATA.education]), action: null };
       case 'contact':

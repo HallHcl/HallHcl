@@ -115,6 +115,26 @@ I built these projects at work. They are private, so there are no links. **Lab**
 - I monitor network devices with Zabbix. I set up network devices and virtual machines. I fix problems in production systems.
 - I build prototypes for my team and demos for customers: monitoring portals, connections between systems, and automation.
 
+**IT Support Intern** · NgernTurbo (NTBX Company Limited) · Jun 2025 – Feb 2026
+
+- I gave IT support to users for hardware and software.
+- I found and fixed hardware, software and network problems.
+- I monitored the CCTV systems and made sure they worked properly.
+- I prepared and set up computers for branch offices.
+- I managed IT assets and handled warranty claims.
+- **Certificate:** Certificate of Internship (available on request).
+
+**Software Developer Intern** · Gosoft (Thailand) · Jan – May 2024
+
+- I reviewed and improved code to make the system work better.
+- I worked with other teams to help build the system.
+- **Tools (beginner):** Java · Spring Boot · Angular · TypeScript.
+- **Certificate:** Gosoft Rookie Program, Gosoft Academy (available on request).
+
+**Store Cashier Intern** · 7-Eleven (CP ALL) · Mar – May 2023
+
+- I managed product deliveries and restocked the shelves.
+
 ## Education
 
 **B.Sc. in Digital and Information Technology** — Panyapiwat Institute of Management (PIM) · First-Class Honours · 2022–2026
