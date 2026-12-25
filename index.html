@@ -1,101 +1,225 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
- 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chanachol Kamolprapa</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="faviconhcl.ico" type="image/x-icon">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chanachol Kamolprapa — Resume</title>
+  <meta name="description" content="Resume of Chanachol Kamolprapa, system engineer: network monitoring, automation and AI tools.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="faviconhcl.ico">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="header">
-      <table cellspacing="20">
-        <tr>
-            <td>
-                <img style = "height: 300px; border:solid; border-width:10px;" class = "profile" src="hcl.jpeg" alt="">
-            </td>
-            <td>
-                <h1 style = "margin-bottom: 5px;">ชณชล กมลประภา </h1>
-                <p style="margin-top: 2px;">หน้าเพจนี้เป็นส่วนหนึ่งของวิชา <b>Selected Topics in CAI and DIT</b> 
-                สำหรับนักศึกษาปีรหัส 65</p>
-            </td>
-        </tr>
-    </table>
+  <header class="page-header">
+    <div class="wrap">
+      <div class="header-top">
+        <div>
+          <h1>Chanachol Kamolprapa</h1>
+          <p class="headline">System engineer · network monitoring · automation · AI tools</p>
+        </div>
+        <button id="theme-toggle" class="button" type="button" hidden>Light mode</button>
+      </div>
+      <ul class="contact">
+        <li><a href="mailto:k.chanachol017@gmail.com">k.chanachol017@gmail.com</a></li>
+        <li><a href="https://github.com/HallHcl">github.com/HallHcl</a></li>
+      </ul>
+      <nav aria-label="Sections">
+        <ul class="nav">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#education">Education</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <hr>
-    </div>
-        
-    <div class = "middle">
-         <h3>ความสนใจ</h3>
-    <ul>
-        <li>AI</li>
-        <li>Valorant</li>
-        <li>ROV</li>
-    </ul>
-    <h3>ประสบการณ์การทำงาน Work Experience</h3>
-    <ul>
+  <main id="main" class="wrap">
+    <section id="about" class="card" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>I am a system engineer. I monitor network devices with Zabbix. I also set up network devices and virtual machines, and I fix problems in production systems.</p>
+      <p>I like to build tools for this work: web portals, connections between systems, and automation. I build them with AI coding tools. I give the goals, I check the code, and I test it. Each project below has a label, like Lab or Prototype.</p>
+    </section>
 
-        <table>
-            <tr>
-                <th class = "blackpink">
-                    Year
-                </th>
-                <th class = "blackpink">
-                    Work Place
-                </th>
-            </tr>
-            <tr>
-                <td class = "blackpink">2022 - 2023</td>
-                <td class = "blackpink">Internship at 7-11</td>
-            </tr>
-            <tr>
-                <td class = "blackpink">2023 - Present</td>
-                <td class = "blackpink">Data Engineer at CPALL</td>
-            </tr>
-        </table>
-    </ul>
-    <h3>Skills</h3>
-        <table style="border: dashed rgb(186, 81, 247) 2px;">
-            <tr>
-                <td><table>
-                <tr>
-                    <td class = "blackpink">Java</td>
-                    <td class = "blackpink">⭐⭐</td>
-                </tr>
-                <tr>
-                    <td class = "blackpink">Cisco</td>
-                    <td class = "blackpink">⭐</td>
-                </tr>
-            </table></td>
-                <td><table>
-                <tr>
-                    <td class = "blackpink">English Language</td>
-                    <td class = "blackpink">⭐</td>
-                </tr>
-                <tr>
-                    <td class = "blackpink">Photoshop</td>
-                    <td class = "blackpink">⭐⭐⭐⭐</td>
-                </tr>
-            </table></td>
-            </tr>
-        </table>
-        <hr>
-    </div>
-    <div class = "bottom">
-        <h3>ต้องการสมัครงานแบบไหน</h3>
-            <ol>
-                <li>บริษัท GoSoft ประเทศไทย ในตำแหน่ง operation security</li>
-                <li>บริษัท บริษัท ไอ-ซีเคียว จำกัด ในตำแหน่ง operation security</li>
-            </ol>
-            <hr>
-    </div>
-  
-    <div class = "contact">
-        <a href = "contact.html">Contact Me!!</a>
-        <a href = "https://www.instagram.com/17sep.hall/">Instagram</a>
-    </div>
-    
-    </body>
+    <section id="skills" class="card" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="terminal" role="group" aria-label="Technology stack">
+        <p class="prompt">hall@infra:~$ cat stack.conf</p>
+        <dl class="stack">
+          <div><dt>[systems]</dt><dd>AlmaLinux</dd><dd>Ubuntu</dd><dd>Docker</dd><dd>Nginx</dd></div>
+          <div><dt>[monitoring]</dt><dd>Zabbix</dd><dd>SNMP</dd><dd>Grafana</dd><dd>VictoriaLogs</dd></div>
+          <div><dt>[automation]</dt><dd>Ansible</dd><dd>Python</dd><dd>Bash</dd><dd>n8n</dd></div>
+          <div><dt>[apps]</dt><dd>TypeScript</dd><dd>React</dd><dd>FastAPI</dd><dd>PostgreSQL</dd></div>
+          <div><dt>[ai-ops]</dt><dd>MCP</dd><dd>Gemini</dd><dd>GLPI</dd></div>
+        </dl>
+      </div>
+      <h3>What I do</h3>
+      <ul>
+        <li><strong>Monitoring:</strong> I use Zabbix to watch network devices (SNMP, templates, API).</li>
+        <li><strong>Automation:</strong> I use n8n, Python and Ansible for repeated work. I use a safe test run before real changes.</li>
+        <li><strong>Portals and AI:</strong> I build web pages for monitoring data. I also use AI to explain problems, but only with real data.</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="card" aria-labelledby="projects-title">
+      <h2 id="projects-title">Main projects</h2>
+      <p class="muted">I built these projects at work. They are private, so there are no links. <strong>Lab</strong> means a test system. <strong>Prototype</strong> means an early version for my team, or a demo for a customer.</p>
+
+      <article class="project" aria-labelledby="p1-title">
+        <h3 id="p1-title">Incident automation pipeline <span class="tag">Lab</span></h3>
+        <p><strong>Problem.</strong> When an alert comes, the ticket does not show what happened before.</p>
+        <p><strong>What it does.</strong> Zabbix sends an alert to n8n. n8n saves it in PostgreSQL and opens a ticket in GLPI. Then it collects data: Zabbix data, device logs from VictoriaLogs, maintenance times and a knowledge base. AI writes a short summary, and n8n adds it to the same ticket. The system also follows the ticket until the problem is fixed.</p>
+        <p class="flow"><code>Zabbix → n8n → PostgreSQL → GLPI → data → AI → GLPI</code></p>
+        <h4>Key points</h4>
+        <ul>
+          <li><strong>One alert, one ticket:</strong> if the same alert comes two times, the system makes only one ticket.</li>
+          <li><strong>Missed alerts:</strong> a job runs on a schedule. It checks Zabbix again and adds alerts that were missed.</li>
+          <li><strong>Safe AI answers:</strong>
+            <ul>
+              <li>The AI must answer in a fixed format (JSON).</li>
+              <li>It can only use data that the system collected.</li>
+              <li>If there is not enough data, it must say "Unknown".</li>
+              <li>It can suggest checks, but it cannot change anything.</li>
+            </ul>
+          </li>
+          <li><strong>Privacy:</strong> user names and IP addresses become codes before data goes to the AI. If a real value is still there, the system stops the request.</li>
+          <li><strong>Tests:</strong> I test what happens when parts fail. I also test the full flow from start to end.</li>
+        </ul>
+        <p><strong>Bug story.</strong> A switch restarted. The log showed it, but the ticket did not. The device used a different log tag. It also wrote the address field in two ways: "IP" and "Ip". I fixed the search and the parser to read both.</p>
+        <p><strong>My role.</strong> I designed and built it alone, with help from AI tools. I did the design, the workflows, the AI rules, the tests and the documents.</p>
+        <p class="stack-line"><strong>Stack.</strong> Zabbix · n8n · PostgreSQL · GLPI · VictoriaLogs · MCP · Gemini API</p>
+      </article>
+
+      <article class="project" aria-labelledby="p2-title">
+        <h3 id="p2-title">Data center inventory (DCIM) v2 <span class="tag">Prototype</span></h3>
+        <p><strong>Problem.</strong> An alert says which server is down. It does not say where it is: which room, which rack, which cable.</p>
+        <p><strong>What it does.</strong></p>
+        <ul>
+          <li>Shows the data center: site → room → rack → device.</li>
+          <li>Shows racks, cables, ports, IP addresses and projects.</li>
+          <li>Gets data from Zabbix: new hosts, problems and port status.</li>
+          <li>Has a 3D view of the room.</li>
+        </ul>
+        <h4>Key points</h4>
+        <ul>
+          <li><strong>Design:</strong> I rebuilt it alone as version 2 of a team project. It is one TypeScript project. The API and the web page use the same data rules.</li>
+          <li><strong>Security:</strong>
+            <ul>
+              <li>It checks each server address before it connects (SSRF protection).</li>
+              <li>It encrypts saved login details.</li>
+              <li>It checks the user in the database on every request.</li>
+              <li>It limits too many requests, and it keeps an audit log.</li>
+            </ul>
+          </li>
+          <li><strong>CSV import in two steps:</strong> first it checks the file, then it saves the data. It shows a list of errors.</li>
+          <li><strong>Tests:</strong> unit tests, integration tests, and end-to-end tests with screenshots.</li>
+        </ul>
+        <p><strong>My role.</strong> I built version 2 alone, with help from AI tools. Version 1 was a team project.</p>
+        <p class="stack-line"><strong>Stack.</strong> TypeScript · Fastify · React · PostgreSQL (Drizzle) · Valkey / BullMQ · Three.js · Vitest · Playwright</p>
+      </article>
+
+      <article class="project" aria-labelledby="p3-title">
+        <h3 id="p3-title">Zabbix report portal <span class="tag">Prototype</span></h3>
+        <p><strong>Problem.</strong> Making reports from Zabbix data takes a lot of manual work.</p>
+        <p><strong>What it does.</strong> You can look at host groups, hosts and items, and see charts. You can make PDF reports from templates, now or on a schedule, and send them by email.</p>
+        <h4>Key points</h4>
+        <ul>
+          <li><strong>Backend:</strong> FastAPI talks to the Zabbix API (JSON-RPC). The rules for grouping data are in the backend, not in the web page.</li>
+          <li><strong>Speed:</strong> it keeps API answers in a cache. It makes PDF files in the background.</li>
+          <li><strong>Delivery:</strong> it runs in Docker with health checks. You can move the images to servers without internet.</li>
+          <li><strong>AI:</strong> an MCP server lets AI assistants read the Zabbix data.</li>
+        </ul>
+        <p><strong>My role.</strong> I built it alone, with help from AI tools.</p>
+        <p class="stack-line"><strong>Stack.</strong> Python · FastAPI · React · ECharts · PostgreSQL · APScheduler · ReportLab · Docker · Nginx</p>
+      </article>
+    </section>
+
+    <section id="other" class="card" aria-labelledby="other-title">
+      <h2 id="other-title">Other projects</h2>
+      <ul class="items">
+        <li>
+          <p class="item-title">Infrastructure knowledge platform <span class="tag">Prototype</span></p>
+          <p>Keeps customers, projects, servers, guides and expiry dates in one place. It has many automated tests and CI.</p>
+          <p class="stack-line">TypeScript · Express · React · PostgreSQL · OpenAPI · GitHub Actions</p>
+        </li>
+        <li>
+          <p class="item-title">Zabbix SNMP / ICMP bulk tool <span class="tag">Prototype</span></p>
+          <p>Updates many Zabbix hosts at once. It runs a safe test first and skips unclear matches.</p>
+          <p class="stack-line">Python · Zabbix API</p>
+        </li>
+        <li>
+          <p class="item-title">Offline install kit <span class="tag">Prototype</span></p>
+          <p>Installs monitoring agents, proxies and database clusters on sites without internet.</p>
+          <p class="stack-line">Ansible · Bash · AlmaLinux · SELinux · Patroni</p>
+        </li>
+        <li>
+          <p class="item-title">Build and test service <span class="tag">Prototype</span></p>
+          <p>Builds packages for each OS version in Docker, then tests the install in a clean container.</p>
+          <p class="stack-line">FastAPI · Docker · Paramiko</p>
+        </li>
+        <li>
+          <p class="item-title">H3C Cloudnet → Zabbix <span class="tag">Team of two</span></p>
+          <p>Gets data from the H3C Cloudnet API and sends it to Zabbix. It has an offline install.</p>
+          <p class="stack-line">Python · Zabbix</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="work" class="card" aria-labelledby="work-title">
+      <h2 id="work-title">Work</h2>
+      <h3 class="role">Junior System Engineer <span class="muted">· May 2026 – now</span></h3>
+      <ul>
+        <li>I monitor network devices with Zabbix. I set up network devices and virtual machines. I fix problems in production systems.</li>
+        <li>I build prototypes for my team and demos for customers: monitoring portals, connections between systems, and automation.</li>
+      </ul>
+    </section>
+
+    <section id="education" class="card" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <h3 class="role">B.Sc. in Digital and Information Technology</h3>
+      <p class="muted">Panyapiwat Institute of Management (PIM) · First-Class Honours · 2022–2026</p>
+      <p>Final project: a help desk website for IT problems (MERN). It has user, IT staff and admin roles, ticket chat, file uploads and reports. I built it alone, with help from AI tools.</p>
+    </section>
+  </main>
+
+  <footer class="wrap page-footer">
+    <p>To save this page as a PDF, use Print in your browser.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById('theme-toggle');
+      function setLabel() {
+        button.textContent = root.getAttribute('data-theme') === 'light' ? 'Dark mode' : 'Light mode';
+      }
+      button.hidden = false;
+      setLabel();
+      button.addEventListener('click', function () {
+        var toLight = root.getAttribute('data-theme') !== 'light';
+        if (toLight) {
+          root.setAttribute('data-theme', 'light');
+        } else {
+          root.removeAttribute('data-theme');
+        }
+        try {
+          localStorage.setItem('theme', toLight ? 'light' : 'dark');
+        } catch (e) {}
+        setLabel();
+      });
+    })();
+  </script>
+</body>
 </html>

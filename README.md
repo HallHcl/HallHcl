@@ -1,6 +1,6 @@
 # `hall@infra:~$ whoami`
 
-**Chanachol Kamolprapa** · [@HallHcl](https://github.com/HallHcl)\
+**Chanachol Kamolprapa** · [@HallHcl](https://github.com/HallHcl) · [Resume](https://hallhcl.github.io/HallHcl/)\
 System engineer · network monitoring · automation · AI tools
 
 I am a system engineer. I monitor network devices with Zabbix. I also set up network devices and virtual machines, and I fix problems in production systems.
