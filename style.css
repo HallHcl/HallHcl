@@ -47,7 +47,28 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--topbar-h) + 8px);
+  scrollbar-color: color-mix(in srgb, var(--color-ui-text-muted) 40%, transparent) var(--color-brand-black);
   -webkit-text-size-adjust: 100%;
+}
+
+/* Page scrollbar for browsers that use the -webkit- pseudo-elements. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-brand-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-ui-text-muted) 40%, transparent);
+  border: 2px solid var(--color-brand-black);
+  border-radius: var(--radius-ui);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-accent);
 }
 
 body {
@@ -440,10 +461,31 @@ h1 {
   padding: 12px 14px;
 }
 
+/* Fixed height: new output scrolls inside, the box does not grow. */
 .term-log {
-  min-height: 120px;
-  max-height: 280px;
+  height: 260px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ui-text-muted) 40%, transparent) transparent;
+}
+
+.term-log::-webkit-scrollbar {
+  width: 6px;
+}
+
+.term-log::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.term-log::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-ui-text-muted) 40%, transparent);
+  border: 0;
+  border-radius: var(--radius-ui);
+}
+
+.term-log::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-accent);
 }
 
 .term-log p {
