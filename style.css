@@ -336,7 +336,8 @@ button:focus-visible,
   background: var(--color-brand-surface);
 }
 
-.eyebrow {
+.eyebrow,
+.when {
   margin: 0 0 8px;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -358,12 +359,6 @@ h4 {
 .sub-title {
   margin: 0 0 12px;
   font-size: 16px;
-}
-
-/* Space between entries in one card, like the jobs in Work. */
-ul + .sub-title,
-p + .sub-title {
-  margin-top: 24px;
 }
 
 .two-col {
@@ -745,6 +740,65 @@ html:not(.js) .js-only {
   border-radius: var(--radius-ui);
 }
 
+/* Work section: Work and Education on the left, Internships on the right (one column on small screens). */
+@media (min-width: 900px) {
+  .work-layout {
+    grid-template-areas:
+      "work intern"
+      "edu intern";
+  }
+
+  .area-work {
+    grid-area: work;
+  }
+
+  .area-intern {
+    grid-area: intern;
+  }
+
+  .area-edu {
+    grid-area: edu;
+  }
+}
+
+/* Entry title on the left, dates on the right; the dates wrap below on narrow cards. */
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-bottom: 4px;
+}
+
+.entry-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.entry-head .when {
+  margin: 0;
+}
+
+.entry-head + ul {
+  margin-top: 8px;
+}
+
+.timeline {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline > li {
+  padding: 16px 0;
+  border-top: 1px solid var(--color-brand-border);
+}
+
+.timeline > li:last-child {
+  padding-bottom: 0;
+}
+
 .empty {
   margin-top: 16px;
   color: var(--color-ui-text-muted);
@@ -873,6 +927,14 @@ html:not(.js) .js-only {
     margin: 0 0 8pt;
     padding: 0;
     border: 0;
+    break-inside: avoid;
+  }
+
+  .area-intern {
+    break-inside: auto;
+  }
+
+  .timeline > li {
     break-inside: avoid;
   }
 

@@ -122,14 +122,12 @@ I built these projects at work. They are private, so there are no links. **Lab**
 - I monitored the CCTV systems and made sure they worked properly.
 - I prepared and set up computers for branch offices.
 - I managed IT assets and handled warranty claims.
-- **Certificate:** Certificate of Internship (available on request).
 
 **Software Developer Intern** · Gosoft (Thailand) · Jan – May 2024
 
 - I reviewed and improved code to make the system work better.
 - I worked with other teams to help build the system.
 - **Tools (beginner):** Java · Spring Boot · Angular · TypeScript.
-- **Certificate:** Gosoft Rookie Program, Gosoft Academy (available on request).
 
 **Store Cashier Intern** · 7-Eleven (CP ALL) · Mar – May 2023
 
