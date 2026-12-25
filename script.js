@@ -300,6 +300,7 @@
   function execute(raw) {
     var command = String(raw).trim();
     if (!command) { return; }
+    if (finishIntro) { finishIntro(); }
     echo(command);
     commandHistory.push(command);
     if (commandHistory.length > 20) { commandHistory.shift(); }
@@ -308,7 +309,7 @@
     printResult(result);
     if (!result.action) { return; }
     if (result.action.type === 'clear') {
-      log.textContent = '';
+      intro();
     } else if (result.action.type === 'theme') {
       addLine([{ text: 'Theme: ' + (toggleTheme() ? 'light' : 'dark') }]);
     } else if (result.action.type === 'goto') {
@@ -353,33 +354,52 @@
     log.setAttribute('aria-busy', 'false');
   }
 
-  // Intro: type "whoami", then print the answer.
-  log.setAttribute('aria-busy', 'true');
-  log.textContent = '';
-  if (reduced) {
-    echo('whoami');
-    printResult(runCommand('whoami'));
-    showInput();
-  } else {
-    var line = addLine([{ text: 'hall@infra:~$ ', cls: 'term-prompt' }, { text: '' }]);
+  // Intro: type "whoami", then print the answer. Runs on load and after "clear".
+  var typingTimer = null;
+  var pauseTimer = null;
+  var finishIntro = null;
+
+  function cancelIntro() {
+    window.clearInterval(typingTimer);
+    window.clearTimeout(pauseTimer);
+    finishIntro = null;
+  }
+
+  function intro() {
+    cancelIntro();
+    log.setAttribute('aria-busy', 'true');
+    log.textContent = '';
+    var word = 'whoami';
+    var line = addLine([{ text: 'hall@infra:~$ ', cls: 'term-prompt' }, { text: reduced ? word : '' }]);
     var typed = line.lastChild;
-    var cursor = document.createElement('span');
+    var cursor = null;
+    finishIntro = function () {
+      cancelIntro();
+      typed.textContent = word;
+      if (cursor && cursor.parentNode) { cursor.parentNode.removeChild(cursor); }
+      printResult(runCommand('whoami'));
+      showInput();
+    };
+    if (reduced) {
+      finishIntro();
+      return;
+    }
+    cursor = document.createElement('span');
     cursor.className = 'term-cursor';
     cursor.setAttribute('aria-hidden', 'true');
     line.appendChild(cursor);
-    var word = 'whoami';
     var i = 0;
-    var timer = window.setInterval(function () {
+    typingTimer = window.setInterval(function () {
       i += 1;
       typed.textContent = word.slice(0, i);
       if (i >= word.length) {
-        window.clearInterval(timer);
-        window.setTimeout(function () {
-          line.removeChild(cursor);
-          printResult(runCommand('whoami'));
-          showInput();
+        window.clearInterval(typingTimer);
+        pauseTimer = window.setTimeout(function () {
+          if (finishIntro) { finishIntro(); }
         }, 300);
       }
     }, 90);
   }
+
+  intro();
 })();
