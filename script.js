@@ -297,24 +297,41 @@
     });
   }
 
-  function execute(raw) {
-    var command = String(raw).trim();
-    if (!command) { return; }
-    if (finishIntro) { finishIntro(); }
-    echo(command);
+  function remember(command) {
     commandHistory.push(command);
     if (commandHistory.length > 20) { commandHistory.shift(); }
     historyIndex = commandHistory.length;
-    var result = runCommand(command);
-    printResult(result);
-    if (!result.action) { return; }
-    if (result.action.type === 'clear') {
+  }
+
+  function applyAction(action) {
+    if (!action) { return; }
+    if (action.type === 'clear') {
       intro();
-    } else if (result.action.type === 'theme') {
+    } else if (action.type === 'theme') {
       addLine([{ text: 'Theme: ' + (toggleTheme() ? 'light' : 'dark') }]);
-    } else if (result.action.type === 'goto') {
-      var target = document.getElementById(result.action.id);
+    } else if (action.type === 'goto') {
+      var target = document.getElementById(action.id);
       if (target) { target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }
+    }
+  }
+
+  // Runs a command. animate: type it letter by letter first (command buttons).
+  // Without animate the command is shown at once (the visitor typed it).
+  function run(raw, animate) {
+    var command = String(raw).trim();
+    if (!command) { return; }
+    if (finishTyping) { finishTyping(); }
+    remember(command);
+    var result = runCommand(command);
+    var show = function () {
+      printResult(result);
+      applyAction(result.action);
+    };
+    if (animate) {
+      typeCommand(command, show);
+    } else {
+      echo(command);
+      show();
     }
   }
 
@@ -322,7 +339,7 @@
     event.preventDefault();
     var value = input.value;
     input.value = '';
-    execute(value);
+    run(value, false);
   });
 
   input.addEventListener('keydown', function (event) {
@@ -339,7 +356,7 @@
   });
 
   each(suggest.querySelectorAll('[data-cmd]'), function (b) {
-    b.addEventListener('click', function () { execute(b.getAttribute('data-cmd')); });
+    b.addEventListener('click', function () { run(b.getAttribute('data-cmd'), true); });
   });
 
   body.addEventListener('click', function (event) {
@@ -354,34 +371,33 @@
     log.setAttribute('aria-busy', 'false');
   }
 
-  // Intro: type "whoami", then print the answer. Runs on load and after "clear".
+  // Typing effect: a new prompt line, one letter every 90 ms, a 300 ms pause, then done().
+  // Instant under reduced motion. Starting a new one first finishes the one in progress.
   var typingTimer = null;
   var pauseTimer = null;
-  var finishIntro = null;
+  var finishTyping = null;
 
-  function cancelIntro() {
+  function cancelTyping() {
     window.clearInterval(typingTimer);
     window.clearTimeout(pauseTimer);
-    finishIntro = null;
+    finishTyping = null;
   }
 
-  function intro() {
-    cancelIntro();
-    log.setAttribute('aria-busy', 'true');
-    log.textContent = '';
-    var word = 'whoami';
-    var line = addLine([{ text: 'hall@infra:~$ ', cls: 'term-prompt' }, { text: reduced ? word : '' }]);
+  function typeCommand(word, done) {
+    if (finishTyping) { finishTyping(); }
+    var line = addLine([{ text: 'hall@infra:~$ ', cls: 'term-prompt' }, { text: '' }]);
     var typed = line.lastChild;
     var cursor = null;
-    finishIntro = function () {
-      cancelIntro();
+    log.setAttribute('aria-busy', 'true');
+    finishTyping = function () {
+      cancelTyping();
       typed.textContent = word;
       if (cursor && cursor.parentNode) { cursor.parentNode.removeChild(cursor); }
-      printResult(runCommand('whoami'));
-      showInput();
+      log.setAttribute('aria-busy', 'false');
+      done();
     };
     if (reduced) {
-      finishIntro();
+      finishTyping();
       return;
     }
     cursor = document.createElement('span');
@@ -395,10 +411,20 @@
       if (i >= word.length) {
         window.clearInterval(typingTimer);
         pauseTimer = window.setTimeout(function () {
-          if (finishIntro) { finishIntro(); }
+          if (finishTyping) { finishTyping(); }
         }, 300);
       }
     }, 90);
+  }
+
+  // Intro: type "whoami" and print the answer. Runs on load and after "clear".
+  function intro() {
+    cancelTyping();
+    log.textContent = '';
+    typeCommand('whoami', function () {
+      printResult(runCommand('whoami'));
+      showInput();
+    });
   }
 
   intro();
