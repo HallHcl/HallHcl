@@ -1,17 +1,17 @@
 # `hall@infra:~$ whoami`
 
 **Chanachol Kamolprapa** · [@HallHcl](https://github.com/HallHcl)\
-System engineer — network & infrastructure monitoring, automation and AI-assisted tooling.
+System engineer · network monitoring · automation · AI tools
 
-I work on network and infrastructure monitoring. I monitor network devices with Zabbix, configure network equipment and virtual machines, and troubleshoot production incidents. Around that work I build prototypes — portals, integrations and automation — that make monitoring data easier to act on.
+I am a system engineer. I monitor network devices with Zabbix. I also set up network devices and virtual machines, and I fix problems in production systems.
 
-I build with AI coding agents: I set the goals, review what they produce and verify it with tests. Every project below is labeled for what it is: lab, prototype or demo.
+I like to build tools for this work: web portals, connections between systems, and automation. I build them with AI coding tools. I give the goals, I check the code, and I test it. Each project below has a label, like Lab or Prototype.
 
-## Focus
+## What I do
 
-- **Monitoring:** Zabbix for network devices — SNMP, templates and the Zabbix API.
-- **Automation:** n8n workflows, Python and Ansible, with dry runs and failure-path tests.
-- **Portals and AI for operations:** web tools around monitoring data, and LLM-assisted incident analysis grounded in real evidence.
+- **Monitoring:** I use Zabbix to watch network devices (SNMP, templates, API).
+- **Automation:** I use n8n, Python and Ansible for repeated work. I use a safe test run before real changes.
+- **Portals and AI:** I build web pages for monitoring data. I also use AI to explain problems, but only with real data.
 
 ## Stack
 
@@ -25,98 +25,98 @@ hall@infra:~$ cat stack.conf
 [ai-ops]      MCP         Gemini      GLPI
 ```
 
-## Featured work
+## Main projects
 
-These projects were built at work, either in a lab or as prototypes: internal proofs of concept and customer demos. They are private, so there are no repository links.
+I built these projects at work. They are private, so there are no links. **Lab** means a test system. **Prototype** means an early version for my team, or a demo for a customer.
 
 ### Incident automation pipeline · Lab
 
-**Problem.** When a monitoring alert fires, the ticket rarely shows what happened on the device before and around it.
+**Problem.** When an alert comes, the ticket does not show what happened before.
 
-**What it does.** A Zabbix problem flows through n8n into a deduplicated event store and opens a GLPI ticket. The pipeline gathers evidence — Zabbix data, device logs from VictoriaLogs, maintenance windows and a knowledge base — and posts an LLM-written summary back to the same ticket. It also follows the ticket through recovery and closure.
+**What it does.** Zabbix sends an alert to n8n. n8n saves it in PostgreSQL and opens a ticket in GLPI. Then it collects data: Zabbix data, device logs from VictoriaLogs, maintenance times and a knowledge base. AI writes a short summary, and n8n adds it to the same ticket. The system also follows the ticket until the problem is fixed.
 
-`Zabbix → n8n → PostgreSQL → GLPI → evidence → LLM → GLPI`
+`Zabbix → n8n → PostgreSQL → GLPI → data → AI → GLPI`
 
-**Engineering decisions**
+**Key points**
 
-- **Idempotent ingest:** a unique event key with insert-or-ignore, so a repeated webhook never opens a second ticket.
-- **Reconciliation:** a scheduled job checks the Zabbix API and sends missed events through the same deduplication path.
-- **Grounded AI output:**
-  - The LLM answers in a fixed JSON schema.
-  - Every piece of evidence it cites must exist in the collected bundle.
-  - The answer is "Unknown" when evidence is missing.
-  - Recommendations stay read-only.
-- **Privacy:** usernames and IP addresses are replaced with tokens before data leaves for the model, and the request is blocked if a real value slips through.
-- **Failure-path testing:** fault-injected workflow variants and end-to-end checks.
+- **One alert, one ticket:** if the same alert comes two times, the system makes only one ticket.
+- **Missed alerts:** a job runs on a schedule. It checks Zabbix again and adds alerts that were missed.
+- **Safe AI answers:**
+  - The AI must answer in a fixed format (JSON).
+  - It can only use data that the system collected.
+  - If there is not enough data, it must say "Unknown".
+  - It can suggest checks, but it cannot change anything.
+- **Privacy:** user names and IP addresses become codes before data goes to the AI. If a real value is still there, the system stops the request.
+- **Tests:** I test what happens when parts fail. I also test the full flow from start to end.
 
-**Debugging note.** A switch reboot showed up in the logs but not in the ticket. The device logged confirm-type commands under a different tag and spelled the address field two ways. I fixed the query and the parser to accept both.
+**Bug story.** A switch restarted. The log showed it, but the ticket did not. The device used a different log tag. It also wrote the address field in two ways: "IP" and "Ip". I fixed the search and the parser to read both.
 
-**My role.** Designed and built solo (AI-assisted): architecture, workflows, AI guardrails, tests and documentation.
+**My role.** I designed and built it alone, with help from AI tools. I did the design, the workflows, the AI rules, the tests and the documents.
 
 **Stack.** Zabbix · n8n · PostgreSQL · GLPI · VictoriaLogs · MCP · Gemini API
 
-### Data center inventory (DCIM) platform v2 · Prototype
+### Data center inventory (DCIM) v2 · Prototype
 
-**Problem.** An alert tells you which host is down, not where it is — which room, rack, unit and cable.
+**Problem.** An alert says which server is down. It does not say where it is: which room, which rack, which cable.
 
 **What it does.**
 
-- Models the physical data center (site → room → rack → device).
-- Covers rack elevations, cabling and port maps, IP address management and project allocation.
-- Stays in sync with Zabbix: host discovery, problems and port status.
-- Includes a 3D room view.
+- Shows the data center: site → room → rack → device.
+- Shows racks, cables, ports, IP addresses and projects.
+- Gets data from Zabbix: new hosts, problems and port status.
+- Has a 3D view of the room.
 
-**Engineering decisions**
+**Key points**
 
-- **Architecture:** rebuilt solo as version 2 of a team prototype, as a TypeScript monorepo with validation schemas shared by the API and the UI.
+- **Design:** I rebuilt it alone as version 2 of a team project. It is one TypeScript project. The API and the web page use the same data rules.
 - **Security:**
-  - SSRF protection on the monitoring connection, checked at DNS-lookup time.
-  - Encrypted stored credentials.
-  - Cookie sessions re-checked against the database.
-  - Rate limiting and an audit log.
-- **Two-phase CSV import:** validate first, then execute, with an error report.
-- **Tests:** unit, integration and end-to-end, with visual baselines.
+  - It checks each server address before it connects (SSRF protection).
+  - It encrypts saved login details.
+  - It checks the user in the database on every request.
+  - It limits too many requests, and it keeps an audit log.
+- **CSV import in two steps:** first it checks the file, then it saves the data. It shows a list of errors.
+- **Tests:** unit tests, integration tests, and end-to-end tests with screenshots.
 
-**My role.** Built solo as version 2 of a team prototype (AI-assisted).
+**My role.** I built version 2 alone, with help from AI tools. Version 1 was a team project.
 
 **Stack.** TypeScript · Fastify · React · PostgreSQL (Drizzle) · Valkey / BullMQ · Three.js · Vitest · Playwright
 
-### Zabbix reporting portal · Prototype
+### Zabbix report portal · Prototype
 
-**Problem.** Turning Zabbix metrics into management reports is manual and repetitive.
+**Problem.** Making reports from Zabbix data takes a lot of manual work.
 
-**What it does.** Browse host groups, hosts and items, and explore metrics in interactive charts. Generate PDF reports from reusable templates, on demand or on a schedule with email delivery.
+**What it does.** You can look at host groups, hosts and items, and see charts. You can make PDF reports from templates, now or on a schedule, and send them by email.
 
-**Engineering decisions**
+**Key points**
 
-- **Backend:** an async FastAPI service with a Zabbix JSON-RPC client. Metric categorization lives in the backend, not the UI.
-- **Performance:** API responses are cached, and PDF rendering runs off the event loop.
-- **Delivery:** containerized with health checks. Images can be moved to servers without internet access.
-- **AI access:** an MCP server exposes the Zabbix data to AI assistants.
+- **Backend:** FastAPI talks to the Zabbix API (JSON-RPC). The rules for grouping data are in the backend, not in the web page.
+- **Speed:** it keeps API answers in a cache. It makes PDF files in the background.
+- **Delivery:** it runs in Docker with health checks. You can move the images to servers without internet.
+- **AI:** an MCP server lets AI assistants read the Zabbix data.
 
-**My role.** Built solo (AI-assisted).
+**My role.** I built it alone, with help from AI tools.
 
 **Stack.** Python · FastAPI · React · ECharts · PostgreSQL · APScheduler · ReportLab · Docker · Nginx
 
-## More work
+## Other projects
 
-| Project | What it shows | Stack |
+| Project | What it does | Stack |
 |---|---|---|
-| Infrastructure knowledge platform · Prototype | Customers, projects, servers, runbooks and expiry tracking; OpenAPI-typed client, broad automated tests, CI | TypeScript · Express · React · PostgreSQL · GitHub Actions |
-| Zabbix SNMP / ICMP bulk tooling · Prototype | Dry run by default, safe host matching, mass template linking | Python · Zabbix API |
-| Offline deployment toolkit · Prototype | Playbooks for monitoring agents, proxies and database clusters (SELinux policy, Patroni HA) on sites without internet | Ansible · Bash · AlmaLinux |
-| Build and verification service · Prototype | Compiles packages per OS version in Docker and test-installs them in clean containers | FastAPI · Docker · Paramiko |
-| H3C Cloudnet → Zabbix integration · Team of two | API poller, Zabbix template, offline deployment | Python · Zabbix |
+| Infrastructure knowledge platform · Prototype | Keeps customers, projects, servers, guides and expiry dates in one place. Many automated tests and CI | TypeScript · Express · React · PostgreSQL · OpenAPI · GitHub Actions |
+| Zabbix SNMP / ICMP bulk tool · Prototype | Updates many Zabbix hosts at once. Runs a safe test first and skips unclear matches | Python · Zabbix API |
+| Offline install kit · Prototype | Installs monitoring agents, proxies and database clusters on sites without internet | Ansible · Bash · AlmaLinux · SELinux · Patroni |
+| Build and test service · Prototype | Builds packages for each OS version in Docker, then tests the install in a clean container | FastAPI · Docker · Paramiko |
+| H3C Cloudnet → Zabbix · Team of two | Gets data from the H3C Cloudnet API and sends it to Zabbix. Has an offline install | Python · Zabbix |
 
-## Experience
+## Work
 
-**Junior System Engineer** · May 2026 – present
+**Junior System Engineer** · May 2026 – now
 
-- Monitor network devices with Zabbix, configure network equipment and virtual machines, and troubleshoot production incidents.
-- Build internal proofs of concept and customer demos: monitoring portals, integrations and automation.
+- I monitor network devices with Zabbix. I set up network devices and virtual machines. I fix problems in production systems.
+- I build prototypes for my team and demos for customers: monitoring portals, connections between systems, and automation.
 
 ## Education
 
 **B.Sc. in Digital and Information Technology** — Panyapiwat Institute of Management (PIM) · First-Class Honours · 2022–2026
 
-Graduation project: an IT help-desk ticketing web app (MERN) with user, IT-staff and admin roles, ticket conversations, attachments and analytics — built solo (AI-assisted).
+Final project: a help desk website for IT problems (MERN). It has user, IT staff and admin roles, ticket chat, file uploads and reports. I built it alone, with help from AI tools.
